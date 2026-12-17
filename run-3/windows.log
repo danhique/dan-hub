@@ -1,0 +1,334 @@
+job=windows status=failure run=3 sha=b84dad946ddbfb2adc481bb416ea90564d16aed5
+----
+==> npm ci
+
+added 121 packages in 6s
+==> npm run build
+
+> dan-hub-web@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 1643 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../server/danhub/static/[22m[32mindex.html                 [39m[1m[2m  0.61 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+[2m../server/danhub/static/[22m[35massets/index-CZBEWRkg.css  [39m[1m[2m 36.76 kB[22m[1m[22m[2m │ gzip:   7.43 kB[22m
+[2m../server/danhub/static/[22m[36massets/index-CUDvqTMB.js   [39m[1m[2m368.26 kB[22m[1m[22m[2m │ gzip: 109.60 kB[22m
+[32m✓ built in 2.76s[39m
+==> pip install
+Requirement already satisfied: pip in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (26.3)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ---------------------------------------- 2.0/2.0 MB 15.5 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.3
+    Uninstalling pip-26.3:
+      Successfully uninstalled pip-26.3
+Successfully installed pip-26.3.1
+Ignoring tomli: markers 'python_version < "3.11"' don't match your environment
+Collecting pyinstaller
+  Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl.metadata (8.5 kB)
+Collecting pystray
+  Downloading pystray-0.19.5-py2.py3-none-any.whl.metadata (9.4 kB)
+Collecting pillow
+  Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting fastapi>=0.110 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn>=0.29 (from uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting python-multipart>=0.0.9 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 3))
+  Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+Collecting psutil>=5.9 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 4))
+  Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+Collecting zeroconf>=0.131 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 5))
+  Downloading zeroconf-0.154.1-cp312-cp312-win_amd64.whl.metadata (5.9 kB)
+Collecting cryptography>=42 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 6))
+  Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+Collecting manuf>=1.1 (from -r D:\a\dan-hub\dan-hub\server\requirements.txt (line 8))
+  Downloading manuf-1.1.5.tar.gz (596 kB)
+     ---------------------------------------- 596.5/596.5 kB 7.1 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting websockets>=13 (from -r D:\a\dan-hub\dan-hub\agent\requirements.txt (line 1))
+  Downloading websockets-17.4-cp312-cp312-win_amd64.whl.metadata (6.5 kB)
+Collecting mss>=9 (from -r D:\a\dan-hub\dan-hub\agent\requirements.txt (line 3))
+  Downloading mss-10.2.0-py3-none-any.whl.metadata (7.2 kB)
+Collecting pycaw>=20240210 (from -r D:\a\dan-hub\dan-hub\agent\requirements.txt (line 8))
+  Downloading pycaw-20260927-py3-none-any.whl.metadata (4.9 kB)
+Collecting comtypes>=1.2 (from -r D:\a\dan-hub\dan-hub\agent\requirements.txt (line 9))
+  Downloading comtypes-1.5.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting altgraph (from pyinstaller)
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: packaging>=22.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pyinstaller) (26.4)
+Collecting pefile>=2022.5.30 (from pyinstaller)
+  Downloading pefile-2024.8.26-py3-none-any.whl.metadata (1.4 kB)
+Collecting pyinstaller-hooks-contrib>=2026.7 (from pyinstaller)
+  Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl.metadata (16 kB)
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller)
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller)
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting six (from pystray)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting starlette>=1.6.0 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting pydantic>=2.9.0 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting typing-extensions>=4.13.0 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: click>=7.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from uvicorn>=0.29->uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2)) (8.5.1)
+Collecting h11>=0.8 (from uvicorn>=0.29->uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting ifaddr>=0.1.7 (from zeroconf>=0.131->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 5))
+  Downloading ifaddr-0.2.0-py3-none-any.whl.metadata (4.9 kB)
+Collecting cffi>=2.0.0 (from cryptography>=42->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 6))
+  Downloading cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)
+Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=42->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 6))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi>=0.110->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 1))
+  Downloading pydantic_core-2.50.5-cp312-cp312-win_amd64.whl.metadata (6.7 kB)
+Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading httptools-0.9.0-cp312-cp312-win_amd64.whl.metadata (3.7 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading pyyaml-6.0.5-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.29->-r D:\a\dan-hub\dan-hub\server\requirements.txt (line 2))
+  Downloading watchfiles-1.3.0-cp310-abi3-win_amd64.whl.metadata (5.0 kB)
+Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 15.3 MB/s  0:00:00
+Downloading pystray-0.19.5-py2.py3-none-any.whl (49 kB)
+Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 40.8 MB/s  0:00:00
+Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+Downloading zeroconf-0.154.1-cp312-cp312-win_amd64.whl (1.1 MB)
+   ---------------------------------------- 1.1/1.1 MB 25.9 MB/s  0:00:00
+Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+   ---------------------------------------- 4.0/4.0 MB 58.8 MB/s  0:00:00
+Downloading websockets-17.4-cp312-cp312-win_amd64.whl (219 kB)
+Downloading mss-10.2.0-py3-none-any.whl (67 kB)
+Downloading pycaw-20260927-py3-none-any.whl (28 kB)
+Downloading comtypes-1.5.0-py3-none-any.whl (325 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading ifaddr-0.2.0-py3-none-any.whl (12 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (2.3 MB)
+   ---------------------------------------- 2.3/2.3 MB 31.9 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading httptools-0.9.0-cp312-cp312-win_amd64.whl (92 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyyaml-6.0.5-cp312-cp312-win_amd64.whl (154 kB)
+Downloading watchfiles-1.3.0-cp310-abi3-win_amd64.whl (290 kB)
+Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Building wheels for collected packages: manuf
+  Building wheel for manuf (pyproject.toml): started
+  Building wheel for manuf (pyproject.toml): finished with status 'done'
+  Created wheel for manuf: filename=manuf-1.1.5-py3-none-any.whl size=599795 sha256=daeaed195a20f72f021249fadc78b1830ad57cb5b5c1ba02ec32771c5a539087
+  Stored in directory: c:\users\runneradmin\appdata\local\pip\cache\wheels\77\f3\ca\6d83fbb682c7a2b6bd775661fcec37e8d19948fe4cf507a378
+Successfully built manuf
+Installing collected packages: manuf, ifaddr, altgraph, zeroconf, websockets, typing-extensions, six, setuptools, pyyaml, pywin32-ctypes, python-multipart, python-dotenv, pyinstaller-hooks-contrib, pycparser, psutil, pillow, pefile, mss, idna, httptools, h11, comtypes, annotated-types, annotated-doc, uvicorn, typing-inspection, pystray, pyinstaller, pydantic-core, pycaw, opentelemetry-api, cffi, anyio, watchfiles, starlette, pydantic, cryptography, fastapi
+
+Successfully installed altgraph-0.17.5 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 cffi-2.1.1 comtypes-1.5.0 cryptography-51.0.1 fastapi-0.168.1 h11-0.16.0 httptools-0.9.0 idna-3.22 ifaddr-0.2.0 manuf-1.1.5 mss-10.2.0 opentelemetry-api-1.46.1 pefile-2024.8.26 pillow-13.0.0 psutil-7.2.2 pycaw-20260927 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 pystray-0.19.5 python-dotenv-1.2.4 python-multipart-0.0.34 pywin32-ctypes-0.2.3 pyyaml-6.0.5 setuptools-84.2.1 six-1.17.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0 watchfiles-1.3.0 websockets-17.4 zeroconf-0.154.1
+==> pyinstaller
+268 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+269 INFO: Python: 3.12.10
+290 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+290 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+294 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+1448 INFO: Module search paths (PYTHONPATH):
+['D:\\a\\dan-hub\\dan-hub\\desktop',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+ 'D:\\a\\dan-hub\\dan-hub\\desktop',
+ 'D:\\a\\dan-hub\\dan-hub\\server',
+ 'D:\\a\\dan-hub\\dan-hub\\agent']
+1645 INFO: Appending 'datas' from .spec
+1647 INFO: checking Analysis
+1647 INFO: Building Analysis because Analysis-00.toc is non existent
+1647 INFO: Looking for Python shared library...
+1647 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+1647 INFO: Running Analysis Analysis-00.toc
+1647 INFO: Target bytecode optimization level: 0
+1647 INFO: Initializing module dependency graph...
+1648 INFO: Initializing module graph hook caches...
+1660 INFO: Analyzing modules for base_library.zip ...
+2633 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2931 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3103 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3892 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5125 INFO: Caching module dependency graph...
+5154 INFO: Analyzing D:\a\dan-hub\dan-hub\desktop\danhub_desktop.py
+5286 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5426 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5750 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6205 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6268 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6842 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7018 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+7018 INFO: SetuptoolsInfo: initializing cached setuptools info...
+7557 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7842 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+8331 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9087 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9678 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9712 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+10725 INFO: Processing standard module hook 'hook-opentelemetry.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10949 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11211 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12079 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+12431 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12889 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+12990 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12992 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+12996 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+13004 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13025 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13025 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+13033 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13033 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+13157 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+13169 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13476 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+13477 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13483 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13483 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+14475 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14475 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+14652 INFO: Processing standard module hook 'hook-comtypes.client.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14902 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+14902 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+15865 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+15986 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+16069 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+16435 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+16618 INFO: Processing standard module hook 'hook-pystray.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16841 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16882 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16921 INFO: Analyzing hidden import 'uvicorn.__main__'
+16922 INFO: Analyzing hidden import 'uvicorn.lifespan'
+16922 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+16923 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+16927 INFO: Analyzing hidden import 'uvicorn.loops'
+16928 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+16929 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+16930 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+16932 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+16932 INFO: Analyzing hidden import 'uvicorn.workers'
+16936 INFO: Analyzing hidden import 'pycaw.callbacks'
+16940 INFO: Analyzing hidden import 'pycaw.magic'
+16954 INFO: Processing module hooks (post-graph stage)...
+17346 WARNING: Hidden import "tzdata" not found!
+17564 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+17862 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+17904 INFO: Performing binary vs. data reclassification (953 entries)
+18388 INFO: Looking for ctypes DLLs
+18509 INFO: Analyzing run-time hooks ...
+18515 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18517 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18519 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18521 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18521 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18523 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+18554 INFO: Creating base_library.zip...
+18572 INFO: Looking for dynamic libraries
+19317 INFO: Extra DLL search directories (AddDllDirectory): []
+19317 INFO: Extra DLL search directories (PATH): []
+20075 INFO: Warnings written to D:\a\dan-hub\dan-hub\desktop\build\DanHub\warn-DanHub.txt
+20161 INFO: Graph cross-reference written to D:\a\dan-hub\dan-hub\desktop\build\DanHub\xref-DanHub.html
+20204 INFO: checking PYZ
+20204 INFO: Building PYZ because PYZ-00.toc is non existent
+20204 INFO: Building PYZ (ZlibArchive) D:\a\dan-hub\dan-hub\desktop\build\DanHub\PYZ-00.pyz
+20968 INFO: Building PYZ (ZlibArchive) D:\a\dan-hub\dan-hub\desktop\build\DanHub\PYZ-00.pyz completed successfully.
+20996 INFO: checking PKG
+20996 INFO: Building PKG because PKG-00.toc is non existent
+20996 INFO: Building PKG (CArchive) DanHub.pkg
+21022 INFO: Building PKG (CArchive) DanHub.pkg completed successfully.
+21024 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+21024 INFO: checking EXE
+21024 INFO: Building EXE because EXE-00.toc is non existent
+21024 INFO: Building EXE from EXE-00.toc
+21024 INFO: Copying bootloader EXE to D:\a\dan-hub\dan-hub\desktop\build\DanHub\DanHub.exe
+21026 INFO: Copying icon to EXE
+21027 INFO: Copying 0 resources to EXE
+21027 INFO: Embedding manifest in EXE
+21027 INFO: Appending PKG archive to EXE
+21031 INFO: Fixing EXE headers
+21095 INFO: Building EXE from EXE-00.toc completed successfully.
+21095 INFO: checking PKG
+21097 INFO: Building PKG because PKG-01.toc is non existent
+21097 INFO: Building PKG (CArchive) DanHubCLI.pkg
+21122 INFO: Building PKG (CArchive) DanHubCLI.pkg completed successfully.
+21122 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+21122 INFO: checking EXE
+21124 INFO: Building EXE because EXE-01.toc is non existent
+21124 INFO: Building EXE from EXE-01.toc
+21124 INFO: Copying bootloader EXE to D:\a\dan-hub\dan-hub\desktop\build\DanHub\DanHubCLI.exe
+21126 INFO: Copying icon to EXE
+21126 INFO: Copying 0 resources to EXE
+21126 INFO: Embedding manifest in EXE
+21128 INFO: Appending PKG archive to EXE
+21132 INFO: Fixing EXE headers
+21221 INFO: Building EXE from EXE-01.toc completed successfully.
+21230 INFO: checking COLLECT
+21230 INFO: Building COLLECT because COLLECT-00.toc is non existent
+21232 INFO: Building COLLECT COLLECT-00.toc
+22067 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+22087 INFO: Build complete! The results are available in: D:\a\dan-hub\dan-hub\desktop\dist
+==> selftest
+
+==============================================================
+  PRIMEIRA EXECUÇÃO — código de instalação do Dan Hub:
+      26A3-ABDF-FFCB
+  Digite-o na tela de configuração para criar o administrador.
+==============================================================
+
+local: {"ok":true,"version":"0.2.3","name":"Dan Hub"}
+lan: {"ok":true,"version":"0.2.3","name":"Dan Hub"}
+SELFTEST OK
+Selftest do executÃ¡vel falhou (cÃ³digo )
+At D:\a\dan-hub\dan-hub\desktop\build-windows.ps1:35 char:26
++ ... de -ne 0) { throw "Selftest do executÃ¡vel falhou (cÃ³digo $($p.ExitC ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Selftest do exe...lhou (cÃ³digo ):String) [], RuntimeException
+    + FullyQualifiedErrorId : Selftest do executÃ¡vel falhou (cÃ³digo )
+ 
