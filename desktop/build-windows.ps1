@@ -26,7 +26,8 @@ Pop-Location
 Write-Host "==> selftest"
 $env:DANHUB_DATA = Join-Path $env:RUNNER_TEMP "selftest-data"
 if (-not $env:RUNNER_TEMP) { $env:DANHUB_DATA = Join-Path $env:TEMP "danhub-selftest" }
-$p = Start-Process -FilePath "$root\desktop\dist\DanHub\DanHub.exe" -ArgumentList "--selftest" -PassThru -Wait
+$p = Start-Process -FilePath "$root\desktop\dist\DanHub\DanHub.exe" -ArgumentList "--selftest" -PassThru
+if (-not $p.WaitForExit(180000)) { $p.Kill(); throw "Selftest do executável travou (mais de 3 min)" }
 if ($p.ExitCode -ne 0) { throw "Selftest do executável falhou (código $($p.ExitCode))" }
 Remove-Item Env:\DANHUB_DATA
 Write-Host "selftest OK"

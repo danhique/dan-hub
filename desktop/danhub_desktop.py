@@ -172,7 +172,13 @@ class HubRunner:
             if self.server.should_exit:
                 return
             await asyncio.sleep(0.1)
-        self.ready.set()
+
+        async def mark_ready():
+            while not self.local_server.started:
+                await asyncio.sleep(0.05)
+            self.ready.set()
+
+        asyncio.ensure_future(mark_ready())
         await self.local_server.serve()
 
     def stop(self) -> None:
@@ -440,11 +446,20 @@ def run_tray(m: str, hub: HubRunner | None, agent: AgentRunner, show: bool) -> N
 
 # ===================================================================== selftest (CI)
 def selftest() -> int:
+    """Nunca bloqueia: qualquer erro vira código de saída (sem janelas de erro)."""
+    threading.Timer(150, lambda: os._exit(3)).start()
+    try:
+        return _selftest()
+    except Exception as exc:
+        print("ERRO:", exc, flush=True)
+        return 2
+
+
+def _selftest() -> int:
     hub = HubRunner()
     hub.start()
-    hub.ready.wait(60)
-    if hub.error:
-        print("ERRO:", hub.error)
+    if not hub.ready.wait(90) or hub.error:
+        print("ERRO:", hub.error or "servidor não iniciou", flush=True)
         return 1
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
