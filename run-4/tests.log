@@ -1,0 +1,4 @@
+job=tests status=success run=4 sha=18a7e2b14d5903bbd4199d6155774a37327c8981
+----
+.....................                                                    [100%]
+21 passed in 6.24s
