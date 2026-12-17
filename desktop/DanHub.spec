@@ -43,4 +43,12 @@ exe = EXE(
     console=False,
     version=str(ROOT / "desktop" / "version_info.txt") if (ROOT / "desktop" / "version_info.txt").exists() else None,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="DanHub")
+# Mesma aplicação em modo console: diagnóstico (mostra erros) e testes do build
+exe_cli = EXE(
+    pyz, a.scripts, [],
+    exclude_binaries=True,
+    name="DanHubCLI",
+    icon=str(ROOT / "desktop" / "assets" / "danhub.ico"),
+    console=True,
+)
+coll = COLLECT(exe, exe_cli, a.binaries, a.datas, name="DanHub")
