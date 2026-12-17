@@ -1,0 +1,18 @@
+DAN HUB - COMO INICIAR
+
+1. Clique duas vezes em "Iniciar Dan Hub.bat".
+   Na primeira vez ele instala o Python (se faltar) e prepara tudo - 1 a 2 minutos.
+   A janela preta mostra o CODIGO DE INSTALACAO. Deixe ela aberta.
+
+2. O navegador abre sozinho em https://localhost:8443.
+   Aviso de certificado: clique em Avancado > Continuar (normal na rede local).
+   Digite o codigo de instalacao e crie seu usuario, senha e PIN.
+
+3. (Opcional) Para monitorar e controlar este PC, clique em
+   "Instalar Agente neste PC.bat" com o Dan Hub aberto.
+   Ele mostra um codigo de 6 digitos: digite em Configuracoes > Agentes no Dan Hub.
+
+4. No celular (mesmo Wi-Fi): abra o endereco https://IP-DO-PC:8443
+   que aparece na janela preta.
+
+Detalhes: README.md e docs\ARQUITETURA.md

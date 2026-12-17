@@ -1,0 +1,110 @@
+name: Build Dan Hub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERSION: 0.2.${{ github.run_number }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Testes do servidor e do agente
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null
+          pip install -q -r server/requirements.txt -r agent/requirements.txt pytest httpx
+          cd server && python -m pytest -q tests 2>&1 | tee ../tests.log
+      - name: Publicar log
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
+        run: bash .github/scripts/push-log.sh tests ${{ job.status }} tests.log
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Chave de assinatura
+        shell: bash
+        env: { KS: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/danhub.jks"
+            echo "DANHUB_KEYSTORE=$RUNNER_TEMP/danhub.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Segredo ANDROID_KEYSTORE_B64 ausente: APK assinado com chave temporária."
+          fi
+      - name: Compilar APK
+        shell: bash
+        working-directory: android
+        env:
+          DANHUB_VERSION: ${{ env.VERSION }}
+          DANHUB_VERSION_CODE: ${{ github.run_number }}
+          DANHUB_KEYSTORE_PASSWORD: danhub-android
+        run: gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../android.log
+      - name: Preparar APK
+        shell: bash
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk out/DanHub.apk
+          SHA=$(sha256sum out/DanHub.apk | cut -d' ' -f1)
+          echo "{\"version\":\"$VERSION\",\"version_code\":${{ github.run_number }},\"sha256\":\"$SHA\"}" > out/DanHub.json
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: out/ }
+      - name: Publicar log
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
+        run: bash .github/scripts/push-log.sh android ${{ job.status }} android.log
+
+  windows:
+    needs: [android, tests]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: android-apk, path: release/apps }
+      - name: Compilar app e instalador
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File desktop\build-windows.ps1 -Version $env:VERSION -Repo "${{ github.repository }}" *>&1 | Tee-Object -FilePath windows.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not (Test-Path release\DanHub-Setup.exe)) { Write-Error "Instalador não gerado"; exit 1 }
+      - name: Criar Release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          SHA=$(sha256sum release/DanHub-Setup.exe | cut -d' ' -f1)
+          APK_SHA=$(sha256sum release/apps/DanHub.apk | cut -d' ' -f1)
+          echo "{\"version\":\"$VERSION\",\"installer_sha256\":\"$SHA\",\"apk_sha256\":\"$APK_SHA\"}" > release/latest.json
+          cp release/apps/DanHub.apk release/DanHub.apk
+          NOTES=$(git log -1 --pretty=%B | head -c 2000)
+          gh release create "v$VERSION" release/DanHub-Setup.exe release/DanHub.apk release/latest.json \
+            --title "Dan Hub $VERSION" --notes "$NOTES" --latest
+      - name: Publicar log
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
+        run: bash .github/scripts/push-log.sh windows ${{ job.status }} windows.log

@@ -1,0 +1,20 @@
+# Agente Dan Hub como serviço de USUÁRIO no Linux (roda na sua sessão gráfica,
+# necessário para pedir consentimento de tela e controlar o volume).
+#
+#   cd agent && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+#   .venv/bin/python -m danhub_agent pair https://IP-DO-HUB:8443
+#   mkdir -p ~/.config/systemd/user && cp ../scripts/danhub-agent.service ~/.config/systemd/user/
+#   (ajuste o caminho em ExecStart/WorkingDirectory)
+#   systemctl --user enable --now danhub-agent
+[Unit]
+Description=Agente Dan Hub
+After=graphical-session.target network-online.target
+
+[Service]
+WorkingDirectory=%h/dan-hub/agent
+ExecStart=%h/dan-hub/agent/.venv/bin/python -m danhub_agent run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

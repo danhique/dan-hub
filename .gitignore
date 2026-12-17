@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+server/data/
+*.pyc
+desktop/build/
+desktop/dist/
+release/
+server/danhub/_build.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore

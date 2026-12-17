@@ -1,0 +1,29 @@
+# Serviço systemd do servidor Dan Hub (Raspberry Pi / mini PC Linux)
+#
+#   sudo useradd -r -m -d /opt/danhub danhub
+#   sudo cp -r dan-hub/* /opt/danhub/ && sudo chown -R danhub: /opt/danhub
+#   sudo -u danhub bash /opt/danhub/scripts/run-server.sh   # 1ª vez: instala e mostra o código de instalação (Ctrl+C depois)
+#   sudo cp /opt/danhub/scripts/danhub.service /etc/systemd/system/
+#   sudo systemctl enable --now danhub
+#   journalctl -u danhub -f                                  # logs
+#
+# O ping ICMP usa o utilitário do sistema (não precisa de root).
+[Unit]
+Description=Dan Hub - central da rede domestica
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=danhub
+WorkingDirectory=/opt/danhub/server
+Environment=DANHUB_DATA=/opt/danhub/data
+ExecStart=/opt/danhub/server/.venv/bin/python -m danhub
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/danhub/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

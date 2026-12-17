@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+psutil>=5.9
+zeroconf>=0.131
+cryptography>=42
+# Opcional: nome do fabricante pelo MAC (base OUI do Wireshark, offline)
+manuf>=1.1
