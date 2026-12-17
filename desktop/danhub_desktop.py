@@ -60,8 +60,8 @@ def setup_logging() -> None:
     logdir = app_home() / "logs"
     logdir.mkdir(exist_ok=True)
     handler = RotatingFileHandler(logdir / "danhub.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8")
-    handlers = [handler]
-    if sys.stderr is not None:
+    handlers: list = [handler]
+    if sys.stderr is not None and getattr(sys.stderr, "isatty", lambda: False)():
         handlers.append(logging.StreamHandler())
     logging.basicConfig(level=logging.INFO, handlers=handlers,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -480,7 +480,21 @@ def _selftest() -> int:
 single = SingleInstance()
 
 
+def _fix_std_streams() -> None:
+    """Executável sem console (Windows): stdout/stderr são None e quebram bibliotecas
+    como o uvicorn. Redireciona para um arquivo de log."""
+    if sys.stdout is None or sys.stderr is None:
+        logdir = app_home() / "logs"
+        logdir.mkdir(parents=True, exist_ok=True)
+        stream = open(logdir / "console.log", "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = stream
+        if sys.stderr is None:
+            sys.stderr = stream
+
+
 def main() -> None:
+    _fix_std_streams()
     os.environ.setdefault("DANHUB_DATA", str(app_home() / "data"))
     if "--selftest" in sys.argv:
         code = selftest()
